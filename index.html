@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echo Edits — Short-Form Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── Backgrounds ── */
+    --black: #0a0a0a;           /* page background */
+    --off-black: #0f0f14;       /* subtle section contrast */
+    --card: #13131a;            /* card surfaces */
+    --card-raised: #1a1a26;     /* navy-tinted raised cards */
+    --border: #1e2235;          /* navy-tinted borders — replaces flat grey */
+
+    /* ── Text ── */
+    --text: #FFFFFF;            /* headlines, primary */
+    --muted: #7a8ab8;           /* body labels, secondary info — darker periwinkle */
+
+    /* ── Periwinkle scale ── */
+    --periwinkle: #A6B6F8;      /* primary accent — CTAs, highlights, active states */
+    --periwinkle-bright: #C8D4FF; /* hover states, glow moments */
+    --periwinkle-dim: #6070a8;  /* subtle tints, backgrounds */
+
+    /* ── Purple scale ── */
+    --purple: #751C76;          /* dark purple — borders, tags */
+    --purple-mid: #B44FB5;      /* legible purple — labels at small sizes */
+    --purple-bright: #D070D1;   /* hover, highlight variant */
+
+    /* ── Navy scale (now used for depth) ── */
+    --navy: #094a84;            /* mid navy — card accents, dividers */
+    --navy-dark: #041F60;       /* deep navy — section fills */
+
+    /* ── Platform colors ── */
+    --tiktok: #FF2D55;
+    --reels: #B44FB5;
+    --shorts: #FF4444;
+    --twitter: #A6B6F8;
+    --linkedin: #4A90D9;
+
+    /* ── Legacy aliases (keep existing code working) ── */
+    --accent: var(--periwinkle);
+    --accent2: var(--purple-mid);
+    --accent3: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @media print {
+    .platform-card, .info-block, .full-block, .do-block, .dont-block,
+    .algo-card, .schedule-table tr, .section-label,
+    .two-col, .three-col, .do-dont-grid, .algo-grid {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .section-label { page-break-after: avoid; break-after: avoid; }
+  }
+
+  body {
+    background: #0a0a0a;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ─── PAGE ─── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+
+  .brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--periwinkle);
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+
+  .title span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 460px;
+    line-height: 1.6;
+  }
+
+  .badge {
+    background: var(--periwinkle);
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── PLATFORM GRID ─── */
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-bottom: 56px;
+    border: 1px solid var(--border);
+  }
+
+  .platform-card {
+    background: var(--card-raised);
+    padding: 24px 20px 20px;
+    position: relative;
+    transition: background 0.15s;
+  }
+
+  .platform-card:hover { background: #202030; }
+
+  .platform-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-bottom: 14px;
+  }
+
+  .platform-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .platform-handle {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .spec-key {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .spec-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    text-align: right;
+    max-width: 55%;
+  }
+
+  .spec-val.highlight {
+    color: var(--accent);
+  }
+
+  /* ─── TWO COLUMN ─── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 56px;
+  }
+
+  @media(max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+    .header { grid-template-columns: 1fr; }
+  }
+
+  /* ─── INFO BLOCK ─── */
+  .info-block {
+    background: var(--card);
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+  }
+
+  .block-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .block-title .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ─── HOOK FORMULAS ─── */
+  .hook-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hook-list li {
+    background: var(--off-black);
+    border-left: 3px solid var(--periwinkle-dim);
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .hook-list li strong {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--periwinkle);
+    margin-bottom: 3px;
+  }
+
+  /* ─── CAPTION FORMULAS ─── */
+  .caption-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .caption-list li {
+    background: var(--off-black);
+    border-left: 3px solid var(--purple);
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .caption-list li strong {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--purple-mid);
+    margin-bottom: 3px;
+  }
+
+  /* ─── POSTING SCHEDULE TABLE ─── */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .schedule-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .schedule-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .schedule-table tr:last-child td { border-bottom: none; }
+
+  .schedule-table tr:hover td { background: rgba(166,182,248,0.06); }
+
+  .platform-pill {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 2px;
+  }
+
+  .pill-tiktok { background: rgba(255,45,85,0.15); color: #FF6B8A; }
+  .pill-reels  { background: rgba(180,79,181,0.2); color: var(--purple-mid); }
+  .pill-shorts { background: rgba(255,68,68,0.15); color: #FF7777; }
+  .pill-twitter{ background: rgba(166,182,248,0.15); color: var(--periwinkle); }
+  .pill-linkedin{ background: rgba(74,144,217,0.15); color: #4A90D9; }
+
+  /* ─── FULL WIDTH BLOCK ─── */
+  .full-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    margin-bottom: 2px;
+  }
+
+  /* ─── DO/DONT ─── */
+  .do-dont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 56px;
+  }
+
+  @media(max-width: 700px) { .do-dont-grid { grid-template-columns: 1fr; } }
+
+  .do-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--periwinkle);
+    padding: 24px;
+  }
+
+  .dont-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--purple-mid);
+    padding: 24px;
+  }
+
+  .do-block .block-title .dot { background: var(--periwinkle); }
+  .dont-block .block-title .dot { background: var(--purple-mid); }
+
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+
+  .check-icon {
+    font-size: 12px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .do-block .check-icon { color: var(--periwinkle-bright); }
+  .dont-block .check-icon { color: var(--purple-mid); }
+
+  /* ─── AUDIO / HASHTAGS ─── */
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 56px;
+  }
+
+  @media(max-width: 800px) { .three-col { grid-template-columns: 1fr; } }
+
+  /* ─── NUMBER CALLOUTS ─── */
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-brand span { color: var(--periwinkle); }
+
+  .footer-cta {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 320px;
+    text-align: right;
+  }
+
+  .footer-cta a {
+    color: var(--periwinkle-bright);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* ─── INLINE TAGS ─── */
+  .tag {
+    display: inline-block;
+    background: var(--off-black);
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin: 2px 2px 2px 0;
+    color: var(--muted);
+  }
+
+  .note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .accent-text { color: var(--periwinkle); }
+  .accent2-text { color: var(--purple); }
+  .accent3-text { color: #ffffff; }
+
+  /* ─── VIDEO LENGTH VIZ ─── */
+  .length-bar-wrap {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .length-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .length-row-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .length-bar-bg {
+    background: var(--off-black);
+    height: 8px;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .length-bar-fill {
+    height: 100%;
+    border-radius: 1px;
+  }
+
+  /* ─── ALGORITHM TIPS ─── */
+  .algo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2px;
+    margin-bottom: 56px;
+  }
+
+  .algo-card {
+    background: var(--card-raised);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .algo-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    color: #2a2a2a;
+    margin-bottom: 10px;
+  }
+
+  .algo-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .algo-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <div class="brand">Echo Edits · Free Resource</div>
+      <div class="title">Short-Form<br><span>Cheat Sheet</span></div>
+      <p class="subtitle">Platform-specific specs, formats, timing, and tactics that actually move the needle on watch time and engagement — all in one place.</p>
+    </div>
+    <div>
+      <div class="badge">2025 Edition</div>
+    </div>
+  </header>
+
+  <!-- ─── SECTION 1: PLATFORM SPECS ─── -->
+  <div class="section-label">01 — Platform Specs & Technical Requirements</div>
+  <div class="platforms-grid" style="margin-bottom:56px;">
+
+    <!-- TikTok -->
+    <div class="platform-card">
+      <div class="platform-dot" style="background: var(--tiktok);"></div>
+      <div class="platform-name" style="color: var(--tiktok);">TikTok</div>
+      <div class="platform-handle">@yourhandle</div>
+      <div class="spec-row"><span class="spec-key">Aspect Ratio</span><span class="spec-val highlight">9:16</span></div>
+      <div class="spec-row"><span class="spec-key">Resolution</span><span class="spec-val">1080 × 1920px</span></div>
+      <div class="spec-row"><span class="spec-key">Sweet Spot</span><span class="spec-val highlight">21–34 sec</span></div>
+      <div class="spec-row"><span class="spec-key">Max Length</span><span class="spec-val">10 min</span></div>
+      <div class="spec-row"><span class="spec-key">File Size</span><span class="spec-val">Max 287.6 MB</span></div>
+      <div class="spec-row"><span class="spec-key">Format</span><span class="spec-val">MP4 / MOV</span></div>
+      <div class="spec-row"><span class="spec-key">Safe Zone</span><span class="spec-val">Keep text above 15% from bottom</span></div>
+      <div class="spec-row"><span class="spec-key">Captions</span><span class="spec-val">Auto-cap or burned-in</span></div>
+      <p class="note">Hook must land in first 1–2 seconds. Sound-on audience. Trending audio = massive algorithmic boost.</p>
+    </div>
+
+    <!-- Reels -->
+    <div class="platform-card">
+      <div class="platform-dot" style="background: var(--reels);"></div>
+      <div class="platform-name" style="color: var(--reels);">Reels</div>
+      <div class="platform-handle">instagram.com</div>
+      <div class="spec-row"><span class="spec-key">Aspect Ratio</span><span class="spec-val highlight">9:16</span></div>
+      <div class="spec-row"><span class="spec-key">Resolution</span><span class="spec-val">1080 × 1920px</span></div>
+      <div class="spec-row"><span class="spec-key">Sweet Spot</span><span class="spec-val highlight">7–15 sec</span></div>
+      <div class="spec-row"><span class="spec-key">Max Length</span><span class="spec-val">90 sec</span></div>
+      <div class="spec-row"><span class="spec-key">File Size</span><span class="spec-val">Max 4 GB</span></div>
+      <div class="spec-row"><span class="spec-key">Format</span><span class="spec-val">MP4 / MOV</span></div>
+      <div class="spec-row"><span class="spec-key">Safe Zone</span><span class="spec-val">Avoid bottom 250px (UI overlay)</span></div>
+      <div class="spec-row"><span class="spec-key">Captions</span><span class="spec-val">Auto-cap recommended</span></div>
+      <p class="note">Instagram rewards Reels that are watched more than once. Loopable endings dramatically improve reach. Do NOT repost TikToks with watermarks.</p>
+    </div>
+
+    <!-- Shorts -->
+    <div class="platform-card">
+      <div class="platform-dot" style="background: var(--shorts);"></div>
+      <div class="platform-name" style="color: var(--shorts);">Shorts</div>
+      <div class="platform-handle">youtube.com</div>
+      <div class="spec-row"><span class="spec-key">Aspect Ratio</span><span class="spec-val highlight">9:16</span></div>
+      <div class="spec-row"><span class="spec-key">Resolution</span><span class="spec-val">1080 × 1920px</span></div>
+      <div class="spec-row"><span class="spec-key">Sweet Spot</span><span class="spec-val highlight">45–55 sec</span></div>
+      <div class="spec-row"><span class="spec-key">Max Length</span><span class="spec-val">60 sec</span></div>
+      <div class="spec-row"><span class="spec-key">File Size</span><span class="spec-val">Max 256 MB</span></div>
+      <div class="spec-row"><span class="spec-key">Format</span><span class="spec-val">MP4 / MOV / AVI</span></div>
+      <div class="spec-row"><span class="spec-key">Safe Zone</span><span class="spec-val">Avoid top + bottom 10%</span></div>
+      <div class="spec-row"><span class="spec-key">Captions</span><span class="spec-val">Auto-generated by YT</span></div>
+      <p class="note">Shorts subscribers convert to long-form viewers. Title matters more than on TikTok — treat it like an SEO headline. Audience retention is the core metric.</p>
+    </div>
+
+    <!-- X/Twitter -->
+    <div class="platform-card">
+      <div class="platform-dot" style="background: var(--twitter);"></div>
+      <div class="platform-name" style="color: var(--twitter);">X / Twitter</div>
+      <div class="platform-handle">x.com</div>
+      <div class="spec-row"><span class="spec-key">Aspect Ratio</span><span class="spec-val highlight">16:9 or 9:16</span></div>
+      <div class="spec-row"><span class="spec-key">Resolution</span><span class="spec-val">1280 × 720 min</span></div>
+      <div class="spec-row"><span class="spec-key">Sweet Spot</span><span class="spec-val highlight">Under 2 min 20 sec</span></div>
+      <div class="spec-row"><span class="spec-key">Max Length</span><span class="spec-val">10 min (verified)</span></div>
+      <div class="spec-row"><span class="spec-key">File Size</span><span class="spec-val">Max 512 MB</span></div>
+      <div class="spec-row"><span class="spec-key">Format</span><span class="spec-val">MP4 / MOV</span></div>
+      <div class="spec-row"><span class="spec-key">Safe Zone</span><span class="spec-val">Letterbox often applied</span></div>
+      <div class="spec-row"><span class="spec-key">Captions</span><span class="spec-val">Burn-in recommended</span></div>
+      <p class="note">Clips go viral through quote-tweets and replies. The first frame of your video functions as the thumbnail — make it provocative or text-driven.</p>
+    </div>
+
+    <!-- LinkedIn -->
+    <div class="platform-card">
+      <div class="platform-dot" style="background: var(--linkedin);"></div>
+      <div class="platform-name" style="color: var(--periwinkle);">LinkedIn</div>
+      <div class="platform-handle">linkedin.com</div>
+      <div class="spec-row"><span class="spec-key">Aspect Ratio</span><span class="spec-val highlight">1:1 or 4:5</span></div>
+      <div class="spec-row"><span class="spec-key">Resolution</span><span class="spec-val">1080 × 1080px (1:1)</span></div>
+      <div class="spec-row"><span class="spec-key">Sweet Spot</span><span class="spec-val highlight">30–90 sec</span></div>
+      <div class="spec-row"><span class="spec-key">Max Length</span><span class="spec-val">10 min</span></div>
+      <div class="spec-row"><span class="spec-key">File Size</span><span class="spec-val">Max 5 GB</span></div>
+      <div class="spec-row"><span class="spec-key">Format</span><span class="spec-val">MP4</span></div>
+      <div class="spec-row"><span class="spec-key">Safe Zone</span><span class="spec-val">Standard margins apply</span></div>
+      <div class="spec-row"><span class="spec-key">Captions</span><span class="spec-val">Critical — mostly silent</span></div>
+      <p class="note">85%+ of LinkedIn video is watched on mute. Burned-in captions are non-negotiable. Professional tone. Lead with insight, not entertainment.</p>
+    </div>
+
+  </div>
+
+  <!-- ─── SECTION 2: VIDEO LENGTH GUIDE ─── -->
+  <div class="section-label">02 — Optimal Video Length by Goal</div>
+  <div class="two-col" style="margin-bottom:56px;">
+
+    <div class="info-block">
+      <div class="block-title"><span class="dot"></span>Length vs. Goal</div>
+      <div class="length-bar-wrap">
+        <div class="length-row">
+          <div class="length-row-header"><span>Awareness / Top of Funnel</span><span class="accent-text">7–15 sec</span></div>
+          <div class="length-bar-bg"><div class="length-bar-fill" style="width:20%; background: var(--periwinkle);"></div></div>
+        </div>
+        <div class="length-row">
+          <div class="length-row-header"><span>Engagement / Hook-Driven</span><span class="accent-text">21–34 sec</span></div>
+          <div class="length-bar-bg"><div class="length-bar-fill" style="width:40%; background: var(--periwinkle);"></div></div>
+        </div>
+        <div class="length-row">
+          <div class="length-row-header"><span>Education / Value Drop</span><span class="accent-text">45–60 sec</span></div>
+          <div class="length-bar-bg"><div class="length-bar-fill" style="width:60%; background: var(--navy);"></div></div>
+        </div>
+        <div class="length-row">
+          <div class="length-row-header"><span>Story / Narrative Arc</span><span class="accent-text">60–90 sec</span></div>
+          <div class="length-bar-bg"><div class="length-bar-fill" style="width:78%; background: var(--navy);"></div></div>
+        </div>
+        <div class="length-row">
+          <div class="length-row-header"><span>Deep Tutorial / Breakdown</span><span class="accent-text">90 sec – 3 min</span></div>
+          <div class="length-bar-bg"><div class="length-bar-fill" style="width:100%; background: var(--purple);"></div></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px;">Rule of thumb: your video should be exactly as long as it needs to be — and no longer. Every second that isn't earning a watch is losing one.</p>
+    </div>
+
+    <div class="info-block">
+      <div class="block-title"><span class="dot"></span>Platform Patience Index</div>
+      <p style="font-size:13px; color: var(--muted); margin-bottom:18px;">How long audiences on each platform will stick with you before swiping.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="platform-pill pill-reels">Reels</span>
+          <div style="flex:1; height:6px; background:var(--off-black); border-radius:1px; overflow:hidden;">
+            <div style="width:25%; height:100%; background: var(--purple);"></div>
+          </div>
+          <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); width:40px; text-align:right;">Low</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="platform-pill pill-tiktok">TikTok</span>
+          <div style="flex:1; height:6px; background:var(--off-black); border-radius:1px; overflow:hidden;">
+            <div style="width:45%; height:100%; background: var(--tiktok);"></div>
+          </div>
+          <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); width:40px; text-align:right;">Med</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="platform-pill pill-twitter">X</span>
+          <div style="flex:1; height:6px; background:var(--off-black); border-radius:1px; overflow:hidden;">
+            <div style="width:50%; height:100%; background: var(--periwinkle);"></div>
+          </div>
+          <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); width:40px; text-align:right;">Med</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="platform-pill pill-shorts">Shorts</span>
+          <div style="flex:1; height:6px; background:var(--off-black); border-radius:1px; overflow:hidden;">
+            <div style="width:65%; height:100%; background: var(--shorts);"></div>
+          </div>
+          <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); width:40px; text-align:right;">High</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="platform-pill pill-linkedin">LinkedIn</span>
+          <div style="flex:1; height:6px; background:var(--off-black); border-radius:1px; overflow:hidden;">
+            <div style="width:80%; height:100%; background: var(--navy);"></div>
+          </div>
+          <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); width:40px; text-align:right;">High</span>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px;">Instagram Reels audiences are the most impatient. Lose them in the first 2 seconds and you're buried. LinkedIn audiences will sit through something substantive if the hook earns it.</p>
+    </div>
+
+  </div>
+
+  <!-- ─── SECTION 3: HOOK FORMULAS ─── -->
+  <div class="section-label">03 — Hook Formulas That Stop the Scroll</div>
+  <div class="two-col" style="margin-bottom:56px;">
+
+    <div class="info-block">
+      <div class="block-title"><span class="dot"></span>Verbal Hooks (Spoken or Text)</div>
+      <ul class="hook-list">
+        <li><strong>Pattern Interrupt</strong>"Nobody talks about this but [unexpected truth]."</li>
+        <li><strong>Direct Conflict</strong>"[Common belief] is completely wrong — here's proof."</li>
+        <li><strong>Number Hook</strong>"I made [result] in [timeframe] — here's exactly how."</li>
+        <li><strong>Story Drop</strong>"Three months ago I almost quit. Then this happened."</li>
+        <li><strong>Curiosity Gap</strong>"There's one thing top creators do that nobody teaches."</li>
+        <li><strong>Relatable Pain</strong>"If you're posting every day and still not growing, watch this."</li>
+        <li><strong>Bold Claim</strong>"This is the most underrated growth strategy on [platform]."</li>
+        <li><strong>Before/After</strong>"I went from [bad state] to [good state] — this is the difference."</li>
+      </ul>
+    </div>
+
+    <div class="info-block">
+      <div class="block-title"><span class="dot"></span>Visual Hooks (First Frame Strategy)</div>
+      <ul class="hook-list">
+        <li><strong>Text Overlay</strong>Bold contrasting text with the core claim visible before audio starts. Works on all platforms, essential for silent viewing.</li>
+        <li><strong>Action Mid-Scene</strong>Start in the middle of something happening — no intro, no "hey guys," just movement.</li>
+        <li><strong>Reaction Face</strong>A genuine, expressive face in the thumbnail frame — curiosity, shock, or disbelief creates CTR.</li>
+        <li><strong>Before Split</strong>Show a messy desk, empty analytics, weak result — then cut. "This was me 6 months ago" works.</li>
+        <li><strong>Product/Result in Hand</strong>Show the thing people want before explaining how to get it.</li>
+        <li><strong>Zoom Cut</strong>Start wide, hard cut zoom to face — signals urgency and energy in the first second.</li>
+      </ul>
+      <p class="note">The hook window is 0–2 seconds on TikTok and Reels, 0–3 seconds on Shorts. After that your CTR is set. Design every first frame intentionally.</p>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 4: POSTING SCHEDULE ─── -->
+  <div class="section-label">04 — Best Days & Times to Post by Platform</div>
+  <div class="full-block" style="margin-bottom:56px;">
+    <div class="block-title"><span class="dot"></span>Optimal Posting Windows (All times in local timezone)</div>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Best Days</th>
+          <th>Peak Times</th>
+          <th>Avoid</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="platform-pill pill-tiktok">TikTok</span></td>
+          <td>Tue, Thu, Fri</td>
+          <td>6–9 AM · 7–9 PM</td>
+          <td>Mon AM · Sat night</td>
+          <td>Consistency beats timing. Post daily if possible. Algorithm rewards cadence more than any other platform.</td>
+        </tr>
+        <tr>
+          <td><span class="platform-pill pill-reels">Reels</span></td>
+          <td>Mon, Wed, Fri</td>
+          <td>8–10 AM · 5–7 PM</td>
+          <td>Late night (11PM+)</td>
+          <td>Reels get pushed by Instagram for ~48 hrs after posting — the first hour engagement rate heavily influences reach ceiling.</td>
+        </tr>
+        <tr>
+          <td><span class="platform-pill pill-shorts">Shorts</span></td>
+          <td>Fri, Sat, Sun</td>
+          <td>3–6 PM · 8–11 PM</td>
+          <td>Mon–Wed AM</td>
+          <td>YouTube Shorts benefit from SEO-optimized titles. Use keywords a search audience would type, not just hook language.</td>
+        </tr>
+        <tr>
+          <td><span class="platform-pill pill-twitter">X / Twitter</span></td>
+          <td>Tue, Wed, Thu</td>
+          <td>7–9 AM · 12–1 PM</td>
+          <td>Weekends (low volume)</td>
+          <td>Post as a reply thread or with a quote-bait question. Clips with a text hook in the tweet body outperform clips posted alone.</td>
+        </tr>
+        <tr>
+          <td><span class="platform-pill pill-linkedin">LinkedIn</span></td>
+          <td>Tue, Wed, Thu</td>
+          <td>7–9 AM · 12 PM</td>
+          <td>Weekends</td>
+          <td>LinkedIn algorithm rewards dwell time and comments over likes. Ask a question in the caption to drive replies. Avoid hard selling.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:16px;">⚠️ These are benchmarks, not laws. Your own analytics will reveal when YOUR audience is active. After 30 posts per platform, let your data override these defaults.</p>
+  </div>
+
+  <!-- ─── SECTION 5: CAPTION FORMULAS ─── -->
+  <div class="section-label">05 — Caption Formulas by Platform</div>
+  <div class="two-col" style="margin-bottom:56px;">
+
+    <div class="info-block">
+      <div class="block-title"><span class="dot" style="background:var(--purple);"></span>TikTok & Reels Captions</div>
+      <ul class="caption-list">
+        <li><strong>Short + CTA</strong>"POV: you finally understand [topic]. Follow for more like this."</li>
+        <li><strong>Controversy Drop</strong>"Unpopular opinion: [bold claim]. Agree or disagree? 👇"</li>
+        <li><strong>Community Call</strong>"Tag someone who needs to hear this."</li>
+        <li><strong>Hashtag Stack</strong>3–5 targeted niche tags + 1–2 broad tags. Avoid 30-tag stuffing — it signals spam.</li>
+        <li><strong>Cliffhanger</strong>"Part 2 if this hits 500 likes." (Use sparingly — only when genuine.)</li>
+      </ul>
+      <p class="note" style="margin-top:12px;">TikTok captions are limited to 2,200 characters but only ~100 show before "more." Put your CTA or hook within the first 80 characters.</p>
+    </div>
+
+    <div class="info-block">
+      <div class="block-title"><span class="dot" style="background:var(--purple);"></span>YouTube Shorts & LinkedIn Captions</div>
+      <ul class="caption-list">
+        <li><strong>Shorts Title Formula</strong>"How I [achieved result] in [timeframe] (without [common obstacle])"</li>
+        <li><strong>Shorts Description</strong>First 100 characters = SEO-critical. Include your main keyword naturally.</li>
+        <li><strong>LinkedIn Opener</strong>Lead with a single punchy sentence. No "I'm excited to share" openers. Straight to the value or the tension.</li>
+        <li><strong>LinkedIn Body</strong>Use line breaks liberally — one idea per line. Long dense paragraphs get scrolled past.</li>
+        <li><strong>LinkedIn CTA</strong>"What's your take?" / "Drop your approach below." Comments signal quality content to the algorithm.</li>
+      </ul>
+      <p class="note" style="margin-top:12px;">LinkedIn videos with captions in the post body (not just the video) perform 3× better — the algorithm reads text and distributes it based on topic relevance.</p>
+    </div>
+
+  </div>
+
+  <!-- ─── SECTION 6: HASHTAG STRATEGY ─── -->
+  <div class="section-label">06 — Hashtag Strategy, Audio & Thumbnail</div>
+  <div class="three-col" style="margin-bottom:56px;">
+
+    <div class="info-block" style="border:1px solid var(--border);">
+      <div class="block-title"><span class="dot"></span>Hashtag Strategy</div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:6px;">TikTok</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">3–5 tags max. Mix: 1 viral (#fyp), 2 niche (#contentcreatortips), 1 branded. Avoid massive tags — you'll drown. Medium-size tags (100K–5M posts) give you a real chance.</p>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--reels); margin-bottom:6px;">Reels</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">3–10 tags. Instagram now reads content context, so relevance > volume. Your caption's keyword density matters as much as the tags themselves.</p>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--shorts); margin-bottom:6px;">Shorts</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">Use #Shorts in description to signal the algorithm. Then 2–3 topical tags. YouTube cares more about your title keyword than hashtags.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-block" style="border:1px solid var(--border);">
+      <div class="block-title"><span class="dot"></span>Audio Strategy</div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:6px;">Trending Audio</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">On TikTok and Reels, using trending sounds with &lt;10K uses (still rising) gives you the best window. Sounds with 1M+ uses are already saturated.</p>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:6px;">Original Audio</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">Speaking directly to camera = original audio. If it gets reused by others, your account gets attributed — compound distribution over time.</p>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:6px;">Background Music</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">Keep at -20dB to -15dB vs. voiceover. Upbeat, wordless tracks reduce distraction. Avoid copyrighted music — it kills distribution on most platforms.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-block" style="border:1px solid var(--border);">
+      <div class="block-title"><span class="dot"></span>Thumbnail / Cover Frame</div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:6px;">TikTok Cover</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">Shown on profile grid. Choose a frame where your face is clear and text is legible. Consistency in color/style builds a recognizable profile aesthetic.</p>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--reels); margin-bottom:6px;">Reels Cover</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">Displayed on your grid and in Explore. Create a custom 1:1 cover with bold text and a clean background that matches your grid aesthetic.</p>
+        </div>
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--shorts); margin-bottom:6px;">Shorts Thumbnail</div>
+          <p style="font-size:12px; color:var(--muted); line-height:1.5;">YouTube lets you set a custom thumbnail. This is one of the biggest levers for click-through rate. Use high contrast, readable text, and an expressive face.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── SECTION 7: ALGORITHM SIGNALS ─── -->
+  <div class="section-label">07 — Key Algorithm Signals (What Each Platform Actually Measures)</div>
+  <div class="algo-grid">
+    <div class="algo-card">
+      <div class="algo-num">01</div>
+      <div class="algo-title">Watch-Through Rate</div>
+      <div class="algo-desc">The % of viewers who watch your whole video. The single most powerful signal across all platforms. Design your ending to earn it.</div>
+    </div>
+    <div class="algo-card">
+      <div class="algo-num">02</div>
+      <div class="algo-title">Rewatch / Loops</div>
+      <div class="algo-desc">TikTok and Reels reward videos watched more than once. Cliffhangers, loopable endings, and fast-paced cuts increase this signal.</div>
+    </div>
+    <div class="algo-card">
+      <div class="algo-num">03</div>
+      <div class="algo-title">Shares</div>
+      <div class="algo-desc">The highest-value engagement action. A share signals to the algorithm that someone liked it enough to put their name on it. Create share-worthy moments.</div>
+    </div>
+    <div class="algo-card">
+      <div class="algo-num">04</div>
+      <div class="algo-title">Comments</div>
+      <div class="algo-desc">The second-highest signal. Ask a genuine question at the end of your video. Even controversial or debate-starting content drives this metric.</div>
+    </div>
+    <div class="algo-card">
+      <div class="algo-num">05</div>
+      <div class="algo-title">Saves / Bookmarks</div>
+      <div class="algo-desc">A strong signal on Instagram and TikTok that your content has lasting value. Educational, list-based, and reference content gets saved constantly.</div>
+    </div>
+    <div class="algo-card">
+      <div class="algo-num">06</div>
+      <div class="algo-title">Early Velocity</div>
+      <div class="algo-desc">The first 30–60 minutes after posting matter enormously. High early engagement = wider distribution. Notify your audience as soon as you post.</div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 8: DO / DON'T ─── -->
+  <div class="section-label">08 — Common Wins & Costly Mistakes</div>
+  <div class="do-dont-grid">
+
+    <div class="do-block">
+      <div class="block-title"><span class="dot"></span>Do This</div>
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span><span>Start your video mid-sentence or mid-action — no intro, no "hey guys"</span></li>
+        <li><span class="check-icon">✓</span><span>Burn captions into every video — 85% of mobile video is watched on mute</span></li>
+        <li><span class="check-icon">✓</span><span>Edit each version for its native platform — don't just post the same file everywhere</span></li>
+        <li><span class="check-icon">✓</span><span>Use jump cuts every 2–4 seconds to maintain energy and pace</span></li>
+        <li><span class="check-icon">✓</span><span>Include a clear CTA at the end — follow, save, comment, or visit a link</span></li>
+        <li><span class="check-icon">✓</span><span>Reply to comments in the first hour — it signals activity to the algorithm</span></li>
+        <li><span class="check-icon">✓</span><span>Test 2–3 hooks per piece of content by re-editing just the first 3 seconds</span></li>
+        <li><span class="check-icon">✓</span><span>Keep text safe zones clear of platform UI overlays (likes, handles, etc.)</span></li>
+        <li><span class="check-icon">✓</span><span>Post consistently even when engagement is low — cadence builds algorithmic favor</span></li>
+      </ul>
+    </div>
+
+    <div class="dont-block">
+      <div class="block-title"><span class="dot"></span>Don't Do This</div>
+      <ul class="checklist">
+        <li><span class="check-icon">✗</span><span>Post a TikTok watermarked video to Reels — Instagram actively suppresses it</span></li>
+        <li><span class="check-icon">✗</span><span>Use 30 hashtags — it looks like spam and dilutes your relevance signal</span></li>
+        <li><span class="check-icon">✗</span><span>Start with "Today I'm going to talk about..." — you've already lost 40% of viewers</span></li>
+        <li><span class="check-icon">✗</span><span>Post at random times without tracking your own audience's activity patterns</span></li>
+        <li><span class="check-icon">✗</span><span>Use copyrighted commercial music — it will mute your audio or kill distribution</span></li>
+        <li><span class="check-icon">✗</span><span>Ignore your analytics for the first 30 posts — data from early posts tells you everything</span></li>
+        <li><span class="check-icon">✗</span><span>Make the end of your video a natural stopping point — loop it or leave them wanting more</span></li>
+        <li><span class="check-icon">✗</span><span>Use font sizes below 28pt for on-screen text — unreadable on mobile at 6 inches</span></li>
+        <li><span class="check-icon">✗</span><span>Delete underperforming posts quickly — they can still get picked up days or weeks later</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ─── SECTION 9: REPURPOSING MAP ─── -->
+  <div class="section-label">09 — The Repurposing Map: One Long-Form Video → 10 Assets</div>
+  <div class="full-block" style="margin-bottom:56px;">
+    <div class="block-title"><span class="dot"></span>What to Pull From a 30–60 Min Long-Form Video</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:2px; margin-top:4px;">
+      <div style="background:var(--off-black); padding:16px 18px; border:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--periwinkle); margin-bottom:8px;">Asset 1–3</div>
+        <div style="font-size:13px; font-weight:600; margin-bottom:4px;">Core Clips (30–90 sec)</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.5;">The 3 strongest standalone moments. Insights, surprising stats, or peak emotional moments. These are your main repurposed shorts.</div>
+      </div>
+      <div style="background:var(--off-black); padding:16px 18px; border:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--periwinkle); margin-bottom:8px;">Asset 4–5</div>
+        <div style="font-size:13px; font-weight:600; margin-bottom:4px;">Micro Clips (7–15 sec)</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.5;">One-liners, power quotes, or sharp moments that work as pure awareness content. Perfect for Reels and TikTok top-of-funnel.</div>
+      </div>
+      <div style="background:var(--off-black); padding:16px 18px; border:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:#ffffff; margin-bottom:8px;">Asset 6</div>
+        <div style="font-size:13px; font-weight:600; margin-bottom:4px;">Quote Graphic</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.5;">Pull the most shareable line and turn it into a static image post. Canva-ready. Gets saves and shares on LinkedIn and Instagram.</div>
+      </div>
+      <div style="background:var(--off-black); padding:16px 18px; border:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:#ffffff; margin-bottom:8px;">Asset 7</div>
+        <div style="font-size:13px; font-weight:600; margin-bottom:4px;">Twitter / X Thread</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.5;">Break down your main points into a 5–8 tweet thread. Link to the full video in the last tweet. Drives YouTube subscribers from X audience.</div>
+      </div>
+      <div style="background:var(--off-black); padding:16px 18px; border:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:#ffffff; margin-bottom:8px;">Asset 8</div>
+        <div style="font-size:13px; font-weight:600; margin-bottom:4px;">LinkedIn Post</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.5;">A first-person takeaway framed as a lesson or insight. 150–300 words. End with a question. Link in comments (not the post body).</div>
+      </div>
+      <div style="background:var(--off-black); padding:16px 18px; border:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--purple); margin-bottom:8px;">Asset 9–10</div>
+        <div style="font-size:13px; font-weight:600; margin-bottom:4px;">Email + Blog</div>
+        <div style="font-size:12px; color:var(--muted); line-height:1.5;">Transcribe and clean up the key section into a newsletter. Then expand it into a long-form SEO blog post. One video = owned media across 3 channels.</div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px;">Most creators are leaving 70% of their content's value on the table by posting once and moving on. One well-produced long-form video can generate a full week of content across every platform — if it's edited and formatted correctly for each one.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div class="footer-brand">Echo <span>Edits</span></div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;">Short-Form Cheat Sheet · 2025</div>
+      <div style="font-size:11px; color:var(--periwinkle-dim); margin-top:8px; max-width:500px;">All platform names and trademarks (TikTok, Instagram, YouTube, LinkedIn, X) are property of their respective owners. Echo Edits is not affiliated with or endorsed by any of these platforms.</div>
+      <div style="font-size:11px; color:var(--periwinkle-dim); margin-top:6px;">© 2025 Echo Edits. For personal use only. Redistribution or resale without written permission is prohibited.</div>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px; text-align:right;">
+      <div class="footer-cta">
+        Done reading but don't have time to implement all of this yourself?<br>
+        <a href="https://www.echo-edits.com/" style="color:var(--periwinkle-bright); text-decoration:none; font-weight:500;">Echo Edits handles every step — clips, captions, formatting, and optimization. →</a>
+      </div>
+      <a href="https://www.echo-edits.com/" style="font-family:'DM Mono',monospace; font-size:11px; color:var(--periwinkle); text-decoration:none; letter-spacing:0.08em;">www.echo-edits.com</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
